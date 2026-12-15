@@ -1,0 +1,31 @@
+From 22b75847d9b19139927de21df69b0fa7d1b0ba3e Mon Sep 17 00:00:00 2001
+From: Kel Modderman <kelvmod@gmail.com>
+Date: Tue, 15 Dec 2026 22:49:00 +1000
+Subject: [PATCH 1/2] Link desktop Linux with link.T
+
+The unix target exported every symbol, so a frontend symbol with the
+same name replaced the core's. In Kodi, kodi.bin's CThread::~CThread()
+ran on the core's thread objects and retro_unload_game() never
+returned. link.T exports only retro_*, as on linux-aarch64.
+
+Assisted-by: Claude
+---
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Makefile b/Makefile
+index 74bdbfd..f3c4ed6 100644
+--- a/Makefile
++++ b/Makefile
+@@ -280,7 +280,7 @@ PLATFORM_DEFINES :=
+ # ============ UNIX/LINUX (Default) ============
+ ifeq ($(platform),unix)
+     TARGET := $(TARGET_NAME)_libretro.so
+-    LDFLAGS += -shared -fPIC
++    LDFLAGS += -shared -fPIC -Wl,--version-script=$(CORE_DIR)/link.T
+     CFLAGS += -fPIC
+     CXXFLAGS += -fPIC
+     # Legacy3D uses GLU's perspective helper. Unlike desktop OpenGL entry
+-- 
+2.55.0
+
