@@ -2,7 +2,9 @@
 
 ### Description
 
+A port of the Supermodel Sega Model 3 arcade emulator to libretro.
 
+Games must be MAME-style Model 3 ROM sets in zip files.
 
 ### License
 
